@@ -7,7 +7,12 @@ import RequirementsCard from "./components/RequirementsCard";
 import TechnologyCard from "./components/TechnologyCard";
 import ArchitectureCard from "./components/ArchitectureCard";
 
-import { analyzeProject } from "./services/api";
+import {
+  createProjectSession,
+  analyzeProject,
+  closeProjectSession,
+  getProjectSession,
+} from "./services/api";
 
 import "./App.css";
 
@@ -17,27 +22,175 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const [activeSessionId, setActiveSessionId] =
+    useState(() => {
+      return sessionStorage.getItem(
+        "active_project_session_id"
+      );
+    });
+
+  const [sessionStatus, setSessionStatus] =
+    useState(() => {
+      return sessionStorage.getItem(
+        "active_project_session_status"
+      ) || null;
+    });
+
+  const [closingSession, setClosingSession] =
+    useState(false);
+
 
   // ==========================================
   // ANALYZE NEW PROJECT
   // ==========================================
   const handleAnalyze = async (idea) => {
-    setLoading(true);
+  setLoading(true);
+  setError("");
+  setResult(null);
+
+  // Keep the newly created session ID available
+  // even if /analyze fails later.
+  let newSessionId = null;
+
+  try {
+    // --------------------------------------
+    // STEP 1: CREATE A NEW PROJECT SESSION
+    // --------------------------------------
+    const sessionData =
+      await createProjectSession(idea);
+
+    newSessionId =
+      sessionData.session_id;
+
+    // --------------------------------------
+    // STEP 2: STORE ACTIVE SESSION
+    // --------------------------------------
+    setActiveSessionId(newSessionId);
+    setSessionStatus(sessionData.status);
+
+    sessionStorage.setItem(
+      "active_project_session_id",
+      newSessionId
+    );
+
+    sessionStorage.setItem(
+      "active_project_session_status",
+      sessionData.status
+    );
+
+    // --------------------------------------
+    // STEP 3: ANALYZE INSIDE THAT SESSION
+    // --------------------------------------
+    const data = await analyzeProject(
+      idea,
+      newSessionId
+    );
+
+    // --------------------------------------
+    // STEP 4: SHOW BLUEPRINT
+    // --------------------------------------
+    setResult(data);
+
+    setTimeout(() => {
+      document
+        .getElementById("blueprint-top")
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+    }, 100);
+
+  } catch (err) {
+    console.error(err);
+
+    const backendMessage =
+      err?.response?.data?.detail;
+
+    // --------------------------------------
+    // STEP 5: SYNCHRONIZE SESSION STATUS
+    // --------------------------------------
+    // If session creation succeeded but
+    // analysis failed, ask backend for the
+    // authoritative latest status.
+    if (newSessionId) {
+      try {
+        const latestSession =
+          await getProjectSession(
+            newSessionId
+          );
+
+        setSessionStatus(
+          latestSession.status
+        );
+
+        sessionStorage.setItem(
+          "active_project_session_status",
+          latestSession.status
+        );
+
+      } catch (syncError) {
+        console.error(
+          "Failed to synchronize session status:",
+          syncError
+        );
+      }
+    }
+
+    // --------------------------------------
+    // STEP 6: SHOW ORIGINAL ERROR
+    // --------------------------------------
+    setError(
+      backendMessage ||
+      "Failed to analyze project. Please try again."
+    );
+
+  } finally {
+    setLoading(false);
+  }
+};
+
+
+  // ==========================================
+  // CLOSE ACTIVE PROJECT SESSION
+  // ==========================================
+  const handleCloseSession = async () => {
+    if (!activeSessionId) {
+      setError(
+        "No active project session was found."
+      );
+      return;
+    }
+
+    setClosingSession(true);
     setError("");
-    setResult(null);
 
     try {
-      const data = await analyzeProject(idea);
+      const closedSession =
+        await closeProjectSession(
+          activeSessionId
+        );
 
-      setResult(data);
+      setSessionStatus(
+        closedSession.status
+      );
+
+      sessionStorage.setItem(
+        "active_project_session_status",
+        closedSession.status
+      );
+
     } catch (err) {
       console.error(err);
 
+      const backendMessage =
+        err?.response?.data?.detail;
+
       setError(
-        "Failed to analyze project. Please try again."
+        backendMessage ||
+        "Failed to close project session."
       );
     } finally {
-      setLoading(false);
+      setClosingSession(false);
     }
   };
 
@@ -48,6 +201,19 @@ function App() {
   const handleProjectOpen = (data) => {
     setResult(data);
     setError("");
+
+    // History view is not treated as
+    // the current active writable session.
+    setActiveSessionId(null);
+    setSessionStatus(null);
+
+    sessionStorage.removeItem(
+      "active_project_session_id"
+    );
+
+    sessionStorage.removeItem(
+      "active_project_session_status"
+    );
 
     setTimeout(() => {
       document
@@ -210,7 +376,7 @@ function App() {
         {error && (
           <div className="error-message">
             <strong>
-              Analysis failed
+              Operation failed
             </strong>
 
             <span>
@@ -218,6 +384,72 @@ function App() {
             </span>
           </div>
         )}
+
+        {/* =====================================
+    FAILED SESSION STATUS
+====================================== */}
+{sessionStatus === "FAILED" &&
+  activeSessionId && (
+    <section className="failed-session-panel">
+
+      <div className="failed-session-icon">
+        !
+      </div>
+
+      <div className="failed-session-content">
+
+        <span className="failed-session-kicker">
+          SESSION FAILURE
+        </span>
+
+        <h3>
+          Project Session Failed
+        </h3>
+
+        <p>
+          The AI analysis could not be completed.
+          This session has been locked to prevent
+          additional work from being saved into an
+          inconsistent project state.
+        </p>
+
+        <div className="failed-session-meta">
+
+          <div className="failed-session-status">
+            <span className="failed-session-dot"></span>
+
+            <div>
+              <strong>
+                FAILED
+              </strong>
+
+              <small>
+                Session is no longer writable
+              </small>
+            </div>
+          </div>
+
+          <div className="failed-session-id">
+            <span>
+              Session
+            </span>
+
+            <code>
+              {activeSessionId.slice(0, 8)}...
+            </code>
+          </div>
+
+        </div>
+
+        <div className="failed-session-note">
+          Enter the project idea again to create
+          a fresh isolated session and retry the
+          analysis.
+        </div>
+
+      </div>
+    </section>
+  )}
 
 
         {/* =====================================
@@ -246,12 +478,64 @@ function App() {
                 </p>
               </div>
 
-              <div className="blueprint-state">
-                <span className="state-check">
-                  ✓
-                </span>
 
-                Ready
+              {/* SESSION CONTROLS */}
+              <div className="blueprint-session-controls">
+
+                <div className="blueprint-state">
+                  <span className="state-check">
+                    ✓
+                  </span>
+
+                  Ready
+                </div>
+
+
+                {activeSessionId && (
+                  <div className="session-control-panel">
+
+                    <div className="session-status-info">
+                      <span
+                        className={
+                          sessionStatus === "CLOSED"
+                            ? "session-dot session-dot-closed"
+                            : "session-dot"
+                        }
+                      ></span>
+
+                      <div>
+                        <strong>
+                          {sessionStatus === "CLOSED"
+                            ? "Session Closed"
+                            : "Session Active"}
+                        </strong>
+
+                        <small>
+                          {activeSessionId.slice(0, 8)}...
+                        </small>
+                      </div>
+                    </div>
+
+
+                    <button
+                      type="button"
+                      className="close-session-button"
+                      onClick={handleCloseSession}
+                      disabled={
+                        closingSession ||
+                        sessionStatus === "CLOSED"
+                      }
+                    >
+                      {closingSession
+                        ? "Closing..."
+                        : sessionStatus === "CLOSED"
+                          ? "Closed"
+                          : "Close Session"}
+                    </button>
+
+                  </div>
+                )}
+
               </div>
             </div>
 

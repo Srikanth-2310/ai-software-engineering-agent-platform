@@ -5026,3 +5026,376 @@ and (
       hidden !important;
   }
 }
+
+
+/* =========================================================
+   SESSION MANAGEMENT CONTROLS
+========================================================= */
+
+.blueprint-session-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.session-control-panel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 10px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.session-status-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 130px;
+}
+
+.session-status-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.session-status-info strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f4f7ff;
+}
+
+.session-status-info small {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.04em;
+}
+
+.session-dot {
+  width: 9px;
+  height: 9px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #4ade80;
+
+  box-shadow:
+    0 0 0 4px rgba(74, 222, 128, 0.1),
+    0 0 12px rgba(74, 222, 128, 0.65);
+}
+
+.session-dot-closed {
+  background: #94a3b8;
+
+  box-shadow:
+    0 0 0 4px rgba(148, 163, 184, 0.1),
+    0 0 10px rgba(148, 163, 184, 0.35);
+}
+
+.close-session-button {
+  border: 1px solid rgba(248, 113, 113, 0.28);
+
+  border-radius: 10px;
+
+  padding: 9px 13px;
+
+  background: rgba(248, 113, 113, 0.08);
+
+  color: #fca5a5;
+
+  font-size: 0.76rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.close-session-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  background: rgba(248, 113, 113, 0.15);
+
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.close-session-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.close-session-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+
+/* =========================================================
+   RESPONSIVE SESSION CONTROLS
+========================================================= */
+
+@media (max-width: 900px) {
+  .blueprint-session-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .session-control-panel {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .close-session-button {
+    flex-shrink: 0;
+  }
+}
+
+
+
+/* =========================================================
+   FAILED SESSION PANEL
+========================================================= */
+
+.failed-session-panel {
+  width: 100%;
+  margin-top: 22px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  padding: 22px;
+
+  border: 1px solid rgba(248, 113, 113, 0.24);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(248, 113, 113, 0.08),
+      rgba(15, 23, 42, 0.82)
+    );
+
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  backdrop-filter: blur(14px);
+}
+
+
+.failed-session-icon {
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 14px;
+
+  background: rgba(248, 113, 113, 0.12);
+
+  color: #fca5a5;
+
+  font-size: 1.25rem;
+  font-weight: 800;
+
+  box-shadow:
+    0 0 24px rgba(248, 113, 113, 0.12);
+}
+
+
+.failed-session-content {
+  flex: 1;
+  min-width: 0;
+}
+
+
+.failed-session-kicker {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #fca5a5;
+
+  font-size: 0.68rem;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+
+.failed-session-content h3 {
+  margin: 0 0 8px;
+
+  color: #f8fafc;
+
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+
+.failed-session-content > p {
+  max-width: 760px;
+
+  margin: 0;
+
+  color: rgba(226, 232, 240, 0.72);
+
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+
+.failed-session-meta {
+  margin-top: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  flex-wrap: wrap;
+}
+
+
+.failed-session-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.failed-session-status > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+
+.failed-session-status strong {
+  color: #fca5a5;
+
+  font-size: 0.78rem;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+}
+
+
+.failed-session-status small {
+  color: rgba(226, 232, 240, 0.5);
+
+  font-size: 0.7rem;
+}
+
+
+.failed-session-dot {
+  width: 9px;
+  height: 9px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #f87171;
+
+  box-shadow:
+    0 0 0 4px rgba(248, 113, 113, 0.1),
+    0 0 14px rgba(248, 113, 113, 0.55);
+}
+
+
+.failed-session-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.035);
+}
+
+
+.failed-session-id span {
+  color: rgba(226, 232, 240, 0.5);
+
+  font-size: 0.68rem;
+}
+
+
+.failed-session-id code {
+  color: #cbd5e1;
+
+  font-size: 0.72rem;
+}
+
+
+.failed-session-note {
+  margin-top: 16px;
+
+  padding: 11px 13px;
+
+  border-left: 3px solid rgba(248, 113, 113, 0.55);
+  border-radius: 0 9px 9px 0;
+
+  background: rgba(248, 113, 113, 0.055);
+
+  color: rgba(226, 232, 240, 0.66);
+
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   FAILED SESSION RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .failed-session-panel {
+    padding: 17px;
+    gap: 13px;
+  }
+
+  .failed-session-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 12px;
+  }
+
+  .failed-session-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .failed-session-id {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
