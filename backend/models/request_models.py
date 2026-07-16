@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, EmailStr
 
 
 # =========================================================
@@ -27,4 +27,35 @@ class AnalyzeProjectRequest(BaseModel):
     session_id: str = Field(
         ...,
         min_length=1
+    )
+
+# =========================================================
+# USER REGISTRATION REQUEST
+# =========================================================
+
+class RegisterRequest(BaseModel):
+    username: str = Field(
+        ...,
+        min_length=3,
+        max_length=50
+    )
+
+    email: EmailStr
+
+    password: str = Field(
+        ...,
+        min_length=8
+    )
+
+
+# =========================================================
+# USER LOGIN REQUEST
+# =========================================================
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+
+    password: str = Field(
+        ...,
+        min_length=8
     )

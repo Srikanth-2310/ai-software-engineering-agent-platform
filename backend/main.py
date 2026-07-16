@@ -4,6 +4,11 @@ from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
+from authentication.auth_router import (
+    router as auth_router,
+    get_current_user,
+)
+
 from models.request_models import (
     ProjectRequest,
     AnalyzeProjectRequest
@@ -15,6 +20,7 @@ from agents.architecture_agent import generate_architecture
 
 from database.connection import Base, engine, get_db
 from database import tables
+from database.tables import User
 
 from services.history_service import (
     save_analysis,
@@ -64,6 +70,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth_router)
 
 # =========================================================
 # HOME ENDPOINT
@@ -327,6 +334,7 @@ def analyze(
 
 @app.get("/analyses")
 def get_analyses(
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     analyses = get_all_analyses(db)

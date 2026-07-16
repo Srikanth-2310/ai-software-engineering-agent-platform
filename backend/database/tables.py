@@ -1,7 +1,15 @@
 from datetime import datetime, timezone
 import uuid
 
-from sqlalchemy import DateTime, Integer, JSON, String
+# from sqlalchemy import DateTime, Integer, JSON, String
+from sqlalchemy import (
+    Boolean,
+    DateTime,
+    Integer,
+    JSON,
+    String,
+)
+
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database.connection import Base
@@ -18,6 +26,12 @@ class AnalysisHistory(Base):
     id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
+        index=True
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
         index=True
     )
 
@@ -77,6 +91,12 @@ class ProjectSession(Base):
         index=True
     )
 
+    user_id: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        index=True
+    )
+
     # Public unique session identifier
     session_id: Mapped[str] = mapped_column(
         String,
@@ -112,4 +132,50 @@ class ProjectSession(Base):
         DateTime(timezone=True),
         nullable=True,
         default=None
+    )
+
+
+# =========================================================
+# USER TABLE
+# Stores registered users
+# =========================================================
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    username: Mapped[str] = mapped_column(
+        String,
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    email: Mapped[str] = mapped_column(
+        String,
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    hashed_password: Mapped[str] = mapped_column(
+        String,
+        nullable=False
+    )
+
+    is_active: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        nullable=False
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
     )
