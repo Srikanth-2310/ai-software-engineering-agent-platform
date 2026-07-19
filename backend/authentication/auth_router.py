@@ -35,9 +35,7 @@ security = HTTPBearer()
 # =========================================================
 
 def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(
-        security
-    ),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
 
@@ -65,7 +63,6 @@ def get_current_user(
         )
 
     return user
-
 
 # =========================================================
 # REGISTER

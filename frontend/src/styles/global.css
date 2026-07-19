@@ -1,0 +1,319 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ===========================
+   CSS VARIABLES
+=========================== */
+
+:root{
+
+    /* Colors */
+
+    --primary:#2563EB;
+    --primary-hover:#1D4ED8;
+
+    --background:#020617;
+
+    --surface:#0F172A;
+
+    --card:#111827;
+
+    --card-hover:#1E293B;
+
+    --border:#334155;
+
+    --text:#FFFFFF;
+
+    --text-secondary:#94A3B8;
+
+    --success:#22C55E;
+
+    --danger:#EF4444;
+
+    --warning:#F59E0B;
+
+    /* Radius */
+
+    --radius:14px;
+
+    /* Shadow */
+
+    --shadow:0 15px 35px rgba(0,0,0,.35);
+
+    /* Animation */
+
+    --transition:.3s ease;
+}
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:var(--background);
+
+    color:var(--text);
+
+    overflow-x:hidden;
+}
+
+/* ===========================
+   LINKS
+=========================== */
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+button{
+
+    font-family:'Inter',sans-serif;
+}
+
+/* ===========================
+   INPUT
+=========================== */
+
+input{
+
+    font-family:'Inter',sans-serif;
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#334155;
+
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#475569;
+}
+
+/* ===========================
+   SELECTION
+=========================== */
+
+::selection{
+
+    background:var(--primary);
+
+    color:white;
+}
+
+
+/* ===========================
+   PRIMARY BUTTON
+=========================== */
+
+.primary-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+}
+
+.primary-btn:hover{
+
+    background:var(--primary-hover);
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(37,99,235,.35);
+}
+
+.primary-btn:disabled{
+
+    opacity:.7;
+
+    cursor:not-allowed;
+}
+
+
+/* ===========================
+   INPUT COMPONENT
+=========================== */
+
+.input-group{
+
+    width:100%;
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+}
+
+.input-icon{
+
+    position:absolute;
+
+    left:18px;
+
+    color:var(--text-secondary);
+
+    font-size:18px;
+}
+
+.custom-input{
+
+    width:100%;
+
+    padding:15px 18px 15px 50px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    font-size:15px;
+
+    transition:var(--transition);
+}
+
+.custom-input::placeholder{
+
+    color:var(--text-secondary);
+}
+
+.custom-input:focus{
+
+    outline:none;
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+}
+
+/* ===========================
+   LOGO
+=========================== */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.logo-icon{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        #60A5FA
+    );
+
+    color:white;
+
+    font-size:24px;
+
+    box-shadow:0 10px 25px rgba(37,99,235,.3);
+}
+
+.logo-text h2{
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:700;
+}
+
+.logo-text p{
+
+    color:var(--text-secondary);
+
+    font-size:13px;
+}
+
+.logo.small .logo-icon{
+
+    width:40px;
+
+    height:40px;
+
+    font-size:18px;
+}
+
+.logo.small .logo-text h2{
+
+    font-size:18px;
+}
+
+.logo.small .logo-text p{
+
+    font-size:11px;
+}

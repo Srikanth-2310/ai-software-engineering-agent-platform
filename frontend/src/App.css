@@ -74,6 +74,8 @@ button {
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
+
+  margin-left:270px;
 }
 
 .ambient {
@@ -113,6 +115,7 @@ button {
 .topbar {
   position: relative;
   z-index: 10;
+  margin-top:24px;
 
   display: flex;
   align-items: center;

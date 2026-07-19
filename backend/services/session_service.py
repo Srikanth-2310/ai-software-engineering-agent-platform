@@ -11,10 +11,12 @@ from database.tables import ProjectSession
 
 def create_session(
     db: Session,
+    user_id: int,
     project_idea: str
 ) -> ProjectSession:
 
     session = ProjectSession(
+        user_id=user_id,
         project_idea=project_idea,
         status="ACTIVE"
     )

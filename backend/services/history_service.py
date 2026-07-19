@@ -10,6 +10,7 @@ from database.tables import AnalysisHistory
 
 def save_analysis(
     db: Session,
+    user_id: int,
     project_idea: str,
     requirements: dict,
     technology_stack: dict,
@@ -18,6 +19,8 @@ def save_analysis(
 ) -> AnalysisHistory:
 
     analysis = AnalysisHistory(
+
+        user_id=user_id,
 
         # Link this analysis to its project session
         session_id=session_id,

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   getAnalyses,
   getAnalysisById,
-} from "../services/api";
+} from "../../services/api";
 
 function RecentProjects({ onProjectOpen }) {
   const [projects, setProjects] = useState([]);

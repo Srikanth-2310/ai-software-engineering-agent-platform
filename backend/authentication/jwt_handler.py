@@ -1,21 +1,38 @@
+import os
 from datetime import datetime, timedelta, timezone
 
+from dotenv import load_dotenv
 from jose import JWTError, jwt
 
-SECRET_KEY = "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY"
+# =========================================================
+# LOAD ENVIRONMENT VARIABLES
+# =========================================================
+
+load_dotenv()
+
+# =========================================================
+# JWT CONFIGURATION
+# =========================================================
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ValueError("SECRET_KEY not found in .env file")
 
 ALGORITHM = "HS256"
 
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
 
+# =========================================================
+# CREATE ACCESS TOKEN
+# =========================================================
+
 def create_access_token(data: dict) -> str:
 
     to_encode = data.copy()
 
-    expire = datetime.now(
-        timezone.utc
-    ) + timedelta(
+    expire = datetime.now(timezone.utc) + timedelta(
         minutes=ACCESS_TOKEN_EXPIRE_MINUTES
     )
 
@@ -32,7 +49,11 @@ def create_access_token(data: dict) -> str:
     )
 
 
-def verify_access_token(token: str) -> dict:
+# =========================================================
+# VERIFY ACCESS TOKEN
+# =========================================================
+
+def verify_access_token(token: str):
 
     try:
 

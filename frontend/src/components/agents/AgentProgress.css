@@ -1,0 +1,91 @@
+/* ---------------- Agent Progress ---------------- */
+
+.agent-role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.agent-role-header small {
+    color: #94a3b8;
+}
+
+.agent-role-header span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.agent-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #1e293b;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.agent-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        #6366f1,
+        #22d3ee
+    );
+    transition: width .6s ease;
+}
+
+.progress-agent-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+    justify-content: flex-end;
+}
+
+.status-text {
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.status-text.complete {
+    color: #4ade80;
+}
+
+.status-text.running {
+    color: #38bdf8;
+}
+
+.status-text.waiting {
+    color: #94a3b8;
+}
+
+.status-complete {
+    color: #4ade80;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.status-waiting {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.progress-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,.15);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

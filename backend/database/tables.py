@@ -1,7 +1,6 @@
 from datetime import datetime, timezone
 import uuid
 
-# from sqlalchemy import DateTime, Integer, JSON, String
 from sqlalchemy import (
     Boolean,
     DateTime,
@@ -28,16 +27,13 @@ class AnalysisHistory(Base):
         primary_key=True,
         index=True
     )
-
+    
     user_id: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
         index=True
     )
 
-    # Links this analysis to its project session.
-    # Nullable because older analyses were created
-    # before Session Management was added.
     session_id: Mapped[str | None] = mapped_column(
         String,
         nullable=True,
@@ -84,7 +80,6 @@ class AnalysisHistory(Base):
 class ProjectSession(Base):
     __tablename__ = "project_sessions"
 
-    # Internal database ID
     id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
@@ -97,7 +92,6 @@ class ProjectSession(Base):
         index=True
     )
 
-    # Public unique session identifier
     session_id: Mapped[str] = mapped_column(
         String,
         unique=True,
@@ -106,28 +100,23 @@ class ProjectSession(Base):
         default=lambda: str(uuid.uuid4())
     )
 
-    # Project idea belonging to this session
     project_idea: Mapped[str] = mapped_column(
         String,
         nullable=False
     )
 
-    # ACTIVE or CLOSED
     status: Mapped[str] = mapped_column(
         String,
         nullable=False,
         default="ACTIVE"
     )
 
-    # Session creation time
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
         nullable=False
     )
 
-    # Session closing time
-    # None while session is ACTIVE
     closed_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         nullable=True,

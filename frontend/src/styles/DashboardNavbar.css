@@ -1,0 +1,63 @@
+.dashboard-navbar{
+
+    height:70px;
+
+    background:#0f172a;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 40px;
+
+    color:white;
+
+    border-bottom:1px solid #334155;
+}
+
+.logo{
+
+    font-size:24px;
+
+    font-weight:bold;
+}
+
+.navbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+}
+
+.username{
+
+    color:#cbd5e1;
+
+    font-size:16px;
+}
+
+.logout-btn{
+
+    padding:10px 20px;
+
+    background:#ef4444;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.logout-btn:hover{
+
+    background:#dc2626;
+}
