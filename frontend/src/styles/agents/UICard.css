@@ -1,0 +1,303 @@
+/* =====================================================
+   UI DESIGN AGENT
+   Matches Technology / Database Blueprint
+===================================================== */
+
+
+/* =====================================================
+   UI AGENT AVATAR
+===================================================== */
+
+.ui-avatar {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #a78bfa
+  );
+
+  box-shadow:
+    0 10px 25px rgba(124, 58, 237, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* =====================================================
+   AVATAR HOVER
+===================================================== */
+
+.workspace-agent:hover .ui-avatar {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px rgba(124, 58, 237, 0.32);
+}
+
+
+/* =====================================================
+   UI INDICATOR
+===================================================== */
+
+.ui-indicator {
+  background: #a78bfa;
+
+  box-shadow:
+    0 0 8px rgba(167, 139, 250, 0.7);
+}
+
+
+/* =====================================================
+   DESIGN STYLE
+===================================================== */
+
+.ui-style-category {
+  margin-bottom: 12px;
+}
+
+
+.ui-style-chip {
+  border-color:
+    rgba(167, 139, 250, 0.16);
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.ui-navigation-category {
+  margin-bottom: 12px;
+}
+
+
+/* =====================================================
+   PAGES SECTION
+===================================================== */
+
+.ui-pages-section {
+  margin-top: 12px;
+}
+
+
+/* =====================================================
+   PAGE GRID
+===================================================== */
+
+.ui-pages-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 14px;
+}
+
+
+/* =====================================================
+   PAGE CARD
+===================================================== */
+
+.ui-page-card {
+  padding: 15px;
+
+  background:
+    rgba(13, 22, 40, 0.72);
+
+  border:
+    1px solid rgba(148, 163, 184, 0.1);
+
+  border-radius: 12px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.ui-page-card:hover {
+  background:
+    rgba(17, 29, 52, 0.82);
+
+  border-color:
+    rgba(167, 139, 250, 0.22);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.ui-page-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 10px;
+}
+
+
+.ui-page-number {
+  width: 27px;
+
+  height: 27px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 7px;
+
+  background: #15102a;
+
+  border:
+    1px solid rgba(167, 139, 250, 0.2);
+
+  color: #a78bfa;
+
+  font-size: 8px;
+
+  font-weight: 800;
+}
+
+
+.ui-page-header h4 {
+  margin: 0;
+
+  color: #e2e8f0;
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+
+/* =====================================================
+   PAGE PURPOSE
+===================================================== */
+
+.ui-page-purpose {
+  margin: 0 0 13px;
+
+  color: #718096;
+
+  font-size: 9px;
+
+  line-height: 1.55;
+}
+
+
+/* =====================================================
+   COMPONENT LABEL
+===================================================== */
+
+.ui-components-label {
+  margin-bottom: 7px;
+
+  color: #64748b;
+
+  font-size: 7px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =====================================================
+   COMPONENT LIST
+===================================================== */
+
+.ui-components-list {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+
+/* =====================================================
+   COMPONENT CHIP
+===================================================== */
+
+.ui-component-chip {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 6px 8px;
+
+  background: #0f172a;
+
+  border:
+    1px solid #1e293b;
+
+  border-radius: 7px;
+
+  color: #cbd5e1;
+
+  font-size: 8px;
+
+  line-height: 1.3;
+}
+
+
+.ui-component-chip:hover {
+  border-color:
+    rgba(167, 139, 250, 0.22);
+}
+
+
+/* =====================================================
+   COMPONENT DOT
+===================================================== */
+
+.ui-component-dot {
+  width: 4px;
+
+  height: 4px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #a78bfa;
+
+  box-shadow:
+    0 0 6px rgba(167, 139, 250, 0.6);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 800px) {
+
+  .ui-pages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-avatar {
+    width: 36px;
+
+    height: 36px;
+  }
+
+}

@@ -1,0 +1,270 @@
+/* =====================================================
+   FRONTEND AGENT
+   Technology Blueprint Design System
+===================================================== */
+
+
+/* =====================================================
+   FRONTEND AGENT AVATAR
+===================================================== */
+
+.frontend-avatar {
+  background: linear-gradient(
+    135deg,
+    #0891b2,
+    #22d3ee
+  );
+
+  box-shadow:
+    0 10px 25px rgba(34, 211, 238, 0.22);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* =====================================================
+   AVATAR HOVER
+===================================================== */
+
+.workspace-agent:hover .frontend-avatar {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px rgba(34, 211, 238, 0.32);
+}
+
+
+/* =====================================================
+   FRONTEND INDICATOR
+===================================================== */
+
+.frontend-indicator {
+  background: #22d3ee;
+
+  box-shadow:
+    0 0 8px rgba(34, 211, 238, 0.7);
+}
+
+
+/* =====================================================
+   CORE FRONTEND GRID
+===================================================== */
+
+.frontend-core-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-bottom: 12px;
+}
+
+
+/* =====================================================
+   CORE CATEGORY
+===================================================== */
+
+.frontend-core-grid .technology-category {
+  min-width: 0;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* =====================================================
+   CORE CATEGORY HOVER
+===================================================== */
+
+.frontend-core-grid
+.technology-category:hover {
+
+  border-color:
+    rgba(34, 211, 238, 0.2);
+
+  background:
+    rgba(13, 22, 40, 0.95);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =====================================================
+   MAIN FRONTEND CATEGORIES
+===================================================== */
+
+.technology-matrix
+.technology-category {
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* =====================================================
+   MAIN CATEGORY HOVER
+===================================================== */
+
+.technology-matrix
+.technology-category:hover {
+
+  border-color:
+    rgba(34, 211, 238, 0.2);
+
+  background:
+    rgba(13, 22, 40, 0.95);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =====================================================
+   FRONTEND CHIPS
+===================================================== */
+
+.frontend-core-grid .technology-chip,
+.technology-matrix .technology-chip {
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* =====================================================
+   CHIP HOVER
+===================================================== */
+
+.frontend-core-grid
+.technology-chip:hover,
+
+.technology-matrix
+.technology-chip:hover {
+
+  background:
+    rgba(17, 29, 52, 0.9);
+
+  border-color:
+    rgba(34, 211, 238, 0.22);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* =====================================================
+   FRONTEND BODY SPACING
+===================================================== */
+
+.frontend-core-grid + .technology-matrix {
+  margin-top: 2px;
+}
+
+
+/* =====================================================
+   FRONTEND TEXT IMPROVEMENT
+===================================================== */
+
+.frontend-core-grid
+.technology-category-head h3,
+
+.technology-matrix
+.technology-category-head h3 {
+
+  color: #cbd5e1;
+}
+
+
+/* =====================================================
+   FRONTEND DESCRIPTION
+===================================================== */
+
+.frontend-core-grid
+.technology-category-head p,
+
+.technology-matrix
+.technology-category-head p {
+
+  color: #64748b;
+}
+
+
+/* =====================================================
+   FRONTEND COUNT
+===================================================== */
+
+.frontend-core-grid
+.category-count,
+
+.technology-matrix
+.category-count {
+
+  color: #94a3b8;
+}
+
+
+/* =====================================================
+   FRONTEND RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+  .frontend-core-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .frontend-core-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .frontend-avatar {
+
+    width: 36px;
+
+    height: 36px;
+
+    font-size: 10px;
+
+  }
+
+  .frontend-core-grid {
+
+    gap: 10px;
+
+  }
+
+}

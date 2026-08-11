@@ -1,0 +1,127 @@
+/* =====================================================
+   SECURITY AGENT
+   Technology Blueprint Design System
+===================================================== */
+
+
+/* =====================================================
+   SECURITY AGENT AVATAR
+===================================================== */
+
+.security-avatar {
+  background: linear-gradient(
+    135deg,
+    #dc2626,
+    #f43f5e
+  );
+
+  box-shadow:
+    0 10px 25px rgba(239, 68, 68, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* =====================================================
+   AVATAR HOVER
+===================================================== */
+
+.workspace-agent:hover .security-avatar {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px rgba(239, 68, 68, 0.32);
+}
+
+
+/* =====================================================
+   SECURITY INDICATOR
+===================================================== */
+
+.security-indicator {
+  background: #f43f5e;
+
+  box-shadow:
+    0 0 8px rgba(244, 63, 94, 0.7);
+}
+
+
+/* =====================================================
+   SECURITY CATEGORY
+===================================================== */
+
+.technology-matrix
+.technology-category {
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* =====================================================
+   CATEGORY HOVER
+===================================================== */
+
+.technology-matrix
+.technology-category:hover {
+
+  border-color:
+    rgba(244, 63, 94, 0.2);
+
+  background:
+    rgba(13, 22, 40, 0.95);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =====================================================
+   SECURITY CHIP
+===================================================== */
+
+.technology-matrix
+.technology-chip {
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* =====================================================
+   CHIP HOVER
+===================================================== */
+
+.technology-matrix
+.technology-chip:hover {
+
+  background:
+    rgba(17, 29, 52, 0.9);
+
+  border-color:
+    rgba(244, 63, 94, 0.22);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 800px) {
+
+  .security-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 10px;
+  }
+
+}

@@ -1,0 +1,82 @@
+/* =====================================================
+   DATABASE AGENT
+   Database-specific styling only
+===================================================== */
+
+
+/* =====================================================
+   DATABASE AGENT AVATAR
+===================================================== */
+
+.database-avatar {
+  background: linear-gradient(
+    135deg,
+    #0891b2,
+    #06b6d4
+  );
+
+  box-shadow:
+    0 10px 25px rgba(6, 182, 212, 0.25);
+}
+
+
+/* =====================================================
+   DATABASE AVATAR HOVER
+===================================================== */
+
+.database-avatar {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.workspace-agent:hover .database-avatar {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px rgba(6, 182, 212, 0.32);
+}
+
+
+/* =====================================================
+   DATABASE TYPE
+===================================================== */
+
+.database-type-chip {
+  border-color: rgba(34, 211, 238, 0.18);
+}
+
+
+/* =====================================================
+   DATABASE INDICATOR
+===================================================== */
+
+.database-indicator {
+  background: #22d3ee;
+
+  box-shadow:
+    0 0 8px rgba(34, 211, 238, 0.7);
+}
+
+
+/* =====================================================
+   DATABASE CATEGORY HOVER
+===================================================== */
+
+.database-category:hover {
+  border-color: rgba(34, 211, 238, 0.18);
+}
+
+
+/* =====================================================
+   DATABASE RESPONSIVE
+===================================================== */
+
+@media (max-width: 800px) {
+
+  .database-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+}

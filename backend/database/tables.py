@@ -65,6 +65,46 @@ class AnalysisHistory(Base):
         nullable=False
     )
 
+    database: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False
+    )
+
+    ui: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False
+    )
+
+    frontend: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False
+    )
+
+    backend: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False
+    )
+
+    api: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False
+    )
+
+    testing: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False
+    )
+
+    security: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False
+    )
+
+    devops: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False
+    )
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),

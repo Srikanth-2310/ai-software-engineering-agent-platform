@@ -1,0 +1,127 @@
+/* =====================================================
+   DEVOPS AGENT
+   Technology Blueprint Design System
+===================================================== */
+
+
+/* =====================================================
+   DEVOPS AGENT AVATAR
+===================================================== */
+
+.devops-avatar {
+  background: linear-gradient(
+    135deg,
+    #059669,
+    #14b8a6
+  );
+
+  box-shadow:
+    0 10px 25px rgba(20, 184, 166, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* =====================================================
+   AVATAR HOVER
+===================================================== */
+
+.workspace-agent:hover .devops-avatar {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px rgba(20, 184, 166, 0.32);
+}
+
+
+/* =====================================================
+   DEVOPS INDICATOR
+===================================================== */
+
+.devops-indicator {
+  background: #2dd4bf;
+
+  box-shadow:
+    0 0 8px rgba(45, 212, 191, 0.7);
+}
+
+
+/* =====================================================
+   DEVOPS CATEGORY
+===================================================== */
+
+.technology-matrix
+.technology-category {
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* =====================================================
+   CATEGORY HOVER
+===================================================== */
+
+.technology-matrix
+.technology-category:hover {
+
+  border-color:
+    rgba(45, 212, 191, 0.2);
+
+  background:
+    rgba(13, 22, 40, 0.95);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =====================================================
+   DEVOPS CHIP
+===================================================== */
+
+.technology-matrix
+.technology-chip {
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* =====================================================
+   CHIP HOVER
+===================================================== */
+
+.technology-matrix
+.technology-chip:hover {
+
+  background:
+    rgba(17, 29, 52, 0.9);
+
+  border-color:
+    rgba(45, 212, 191, 0.22);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 800px) {
+
+  .devops-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 10px;
+  }
+
+}

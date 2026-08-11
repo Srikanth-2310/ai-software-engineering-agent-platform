@@ -200,21 +200,35 @@ input{
 }
 
 .input-icon{
-
     position:absolute;
-
     left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    width:20px;
+    height:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
     color:var(--text-secondary);
 
-    font-size:18px;
+    pointer-events:none;
+
+    z-index:2;
+}
+
+.input-icon i{
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .custom-input{
 
     width:100%;
 
-    padding:15px 18px 15px 50px;
+    padding:15px 18px 15px 55px;
 
     border:1px solid var(--border);
 
@@ -317,3 +331,4 @@ input{
 
     font-size:11px;
 }
+

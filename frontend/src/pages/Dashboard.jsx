@@ -1,13 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 import Sidebar from "../components/dashboard/Sidebar";
 import ProjectIdeaForm from "../components/dashboard/ProjectIdeaForm";
-import RecentProjects from "../components/dashboard/RecentProjects";
+// import RecentProjects from "../components/dashboard/RecentProjects";
 
 import AgentProgress from "../components/agents/AgentProgress";
 import RequirementsCard from "../components/agents/RequirementsCard";
 import TechnologyCard from "../components/agents/TechnologyCard";
 import ArchitectureCard from "../components/agents/ArchitectureCard";
+import DatabaseCard from "../components/agents/DatabaseCard";
+import ApiCard from "../components/agents/ApiCard";
+import UiCard from "../components/agents/UiCard";
+import FrontendCard from "../components/agents/FrontendCard";
+import BackendCard from "../components/agents/BackendCard";
+import TestingCard from "../components/agents/TestingCard";
+import SecurityCard from "../components/agents/SecurityCard";
+import DevOpsCard from "../components/agents/DevOpsCard";
+
+import { exportBlueprintAsPDF } from "../utils/exportPdf";
+
 
 import {
   createProjectSession,
@@ -40,6 +52,8 @@ function Dashboard() {
 
   const [closingSession, setClosingSession] =
     useState(false);
+
+  const location = useLocation();
 
 
   // ==========================================
@@ -87,6 +101,9 @@ function Dashboard() {
       idea,
       newSessionId
     );
+
+
+    // console.log("🔥 FULL AI RESULT:", data);
 
     // --------------------------------------
     // STEP 4: SHOW BLUEPRINT
@@ -200,8 +217,20 @@ function Dashboard() {
   // ==========================================
   // OPEN SAVED PROJECT FROM HISTORY
   // ==========================================
+  // const handleProjectOpen = (data) => {
+  //   setResult(data);
   const handleProjectOpen = (data) => {
-    setResult(data);
+
+  console.log("🔥 HISTORY BLUEPRINT:", data);
+
+  console.log("UI:", data?.ui);
+  console.log("FRONTEND:", data?.frontend);
+  console.log("BACKEND:", data?.backend);
+  console.log("TESTING:", data?.testing);
+  console.log("SECURITY:", data?.security);
+  console.log("DEVOPS:", data?.devops);
+
+  setResult(data);
     setError("");
 
     // History view is not treated as
@@ -226,6 +255,24 @@ function Dashboard() {
         });
     }, 100);
   };
+
+// ==========================================
+// LOAD BLUEPRINT FROM HISTORY
+// ==========================================
+useEffect(() => {
+
+  if (location.state?.analysis) {
+
+    handleProjectOpen(location.state.analysis);
+
+    // Clear navigation state so refreshing
+    // the page doesn't reload it again.
+    window.history.replaceState({}, document.title);
+
+  }
+
+}, [location.state]);
+
 
 
   return (
@@ -266,7 +313,7 @@ function Dashboard() {
 
         <div className="topbar-status">
           <span className="live-dot"></span>
-          3 Agents Online
+          11 AI Agents Online
         </div>
       </header>
 
@@ -355,9 +402,26 @@ function Dashboard() {
               </div>
             </div>
 
+            <div className="agent-connector"></div>
+
+          <div className="agent-chip">
+            <span className="agent-chip-index">
+              04
+            </span>
+                
+            <div>
+              <strong>
+                Database Agent
+              </strong>
+                
+              <small>
+                Database Intelligence
+              </small>
+            </div>
+          </div>
+
           </div>
         </section>
-
 
         {/* =====================================
             PROJECT ANALYZER
@@ -481,7 +545,7 @@ function Dashboard() {
                 </h2>
 
                 <p>
-                  Generated collaboratively by three
+                  Generated collaboratively by eleven
                   specialized AI agents.
                 </p>
               </div>
@@ -543,6 +607,14 @@ function Dashboard() {
 
                   </div>
                 )}
+
+                <button
+                  type="button"
+                  className="download-pdf-button"
+                  onClick={() => exportBlueprintAsPDF(result)}
+                  >
+                  📄 Download PDF
+                </button>
 
               </div>
             </div>
@@ -643,6 +715,162 @@ function Dashboard() {
                       </span>
                     </a>
 
+                    <a href="#database">
+                      <span className="nav-agent-number">
+                        04
+                      </span>
+
+                      <div className="nav-agent-info">
+                        <strong>
+                          Database
+                        </strong>
+
+                        <small>
+                          Database Intelligence
+                        </small>
+                      </div>
+
+                      <span className="nav-arrow">
+                        →
+                      </span>
+                    </a>
+
+                    <a href="#api">
+                      <span className="nav-agent-number">
+                        05
+                      </span>
+                                  
+                      <div className="nav-agent-info">
+                        <strong>
+                          API
+                        </strong>
+                                  
+                        <small>
+                          REST API Design
+                        </small>
+                      </div>
+                                  
+                      <span className="nav-arrow">
+                        →
+                      </span>
+                    </a>
+
+                    <a href="#ui">
+                      <span className="nav-agent-number">
+                        06
+                      </span>
+
+                      <div className="nav-agent-info">
+                        <strong>
+                          UI
+                        </strong>
+
+                        <small>
+                          UI Design
+                        </small>
+                      </div>
+
+                      <span className="nav-arrow">
+                        →
+                      </span>
+                    </a>
+
+                    <a href="#frontend">
+                      <span className="nav-agent-number">
+                        07
+                      </span>
+
+                      <div className="nav-agent-info">
+                        <strong>
+                          Frontend
+                        </strong>
+
+                        <small>
+                          Frontend Development
+                        </small>
+                      </div>
+
+                      <span className="nav-arrow">→</span>
+                    </a>
+
+                    <a href="#backend">
+                      <span className="nav-agent-number">
+                        08
+                      </span>
+
+                      <div className="nav-agent-info">
+                        <strong>
+                          Backend
+                        </strong>
+
+                        <small>
+                          Backend Development
+                        </small>
+                      </div>
+
+                      <span className="nav-arrow">
+                        →
+                      </span>
+                    </a>
+
+                    <a href="#testing">
+                      <span className="nav-agent-number">
+                        09
+                      </span>
+
+                      <div className="nav-agent-info">
+                        <strong>
+                          Testing
+                        </strong>
+
+                        <small>
+                          Testing Strategy
+                        </small>
+                      </div>
+
+                      <span className="nav-arrow">→</span>
+                    </a>
+
+                    <a href="#security">
+                      <span className="nav-agent-number">
+                        10
+                      </span>
+                                  
+                      <div className="nav-agent-info">
+                        <strong>
+                          Security
+                        </strong>
+
+                        <small>
+                          Application Security
+                        </small>
+                      </div>
+                                  
+                      <span className="nav-arrow">
+                        →
+                      </span>
+                    </a>
+
+                    <a href="#devops">
+                      <span className="nav-agent-number">
+                        11
+                      </span>
+
+                      <div className="nav-agent-info">
+                        <strong>
+                          DevOps
+                        </strong>
+
+                        <small>
+                          Deployment & CI/CD
+                        </small>
+                       </div>
+
+                       <span className="nav-arrow">
+                        →
+                      </span>
+                      </a>
+
                   </nav>
 
 
@@ -682,7 +910,7 @@ function Dashboard() {
                       </strong>
 
                       <small>
-                        3 agents completed
+                        11 agents completed
                       </small>
                     </div>
                   </div>
@@ -695,9 +923,9 @@ function Dashboard() {
                   {/* =====================================
                       RECENT PROJECT HISTORY
                   ====================================== */}
-                  <RecentProjects
+                  {/* <RecentProjects
                     onProjectOpen={handleProjectOpen}
-                  />
+                  /> */}
 
                 </div>
               </aside>
@@ -745,6 +973,86 @@ function Dashboard() {
                     architecture={
                       result.architecture
                     }
+                  />
+                </section>
+
+                {/* DATABASE */}
+                <section
+                  id="database"
+                  className="agent-output-section"
+                >
+                  <DatabaseCard
+                    database={result.database}
+                  />
+                </section>
+
+                {/*Api Card */}
+                <section
+                  id="api"
+                  className="agent-output-section"
+                >
+                  <ApiCard
+                    api={result.api}
+                  />
+                </section>
+
+                {/* UI */}
+                <section
+                  id="ui"
+                  className="agent-output-section"
+                >
+                  <UiCard
+                    ui={result.ui}
+                  />
+                </section>
+
+                {/* FRONTEND */}
+                <section
+                  id="frontend"
+                  className="agent-output-section"
+                >
+                  <FrontendCard
+                    frontend={result.frontend}
+                  />
+                </section>
+
+                {/* BACKEND */}
+                <section
+                  id="backend"
+                  className="agent-output-section"
+                >
+                  <BackendCard
+                    backend={result.backend}
+                  />
+                </section>
+
+                {/* TESTING */}
+                <section
+                  id="testing"
+                  className="agent-output-section"
+                >
+                  <TestingCard
+                    testing={result.testing}
+                  />
+                </section>
+
+                {/* SECURITY */}
+                <section
+                  id="security"
+                  className="agent-output-section"
+                >
+                  <SecurityCard
+                    security={result.security}
+                  />
+                </section>
+
+                {/* DEVOPS */}
+                <section
+                  id="devops"
+                  className="agent-output-section"
+                >
+                  <DevOpsCard
+                    devops={result.devops}
                   />
                 </section>
 

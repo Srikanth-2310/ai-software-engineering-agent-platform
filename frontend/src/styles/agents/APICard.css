@@ -1,0 +1,103 @@
+/* =====================================================
+   API AGENT
+===================================================== */
+
+.api-avatar {
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #38bdf8
+  );
+
+  box-shadow:
+    0 10px 25px rgba(37, 99, 235, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* =====================================================
+   AVATAR HOVER
+===================================================== */
+
+.workspace-agent:hover .api-avatar {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px rgba(37, 99, 235, 0.32);
+}
+
+
+/* =====================================================
+   API OUTPUT
+===================================================== */
+
+.api-output-box {
+  margin-top: 16px;
+
+  padding: 16px;
+
+  background: #080f1f;
+
+  border: 1px solid rgba(148, 163, 184, 0.1);
+
+  border-radius: 12px;
+
+  overflow-x: auto;
+}
+
+
+/* =====================================================
+   API JSON
+===================================================== */
+
+.api-output-box pre {
+  margin: 0;
+
+  color: #cbd5e1;
+
+  font-family:
+    "JetBrains Mono",
+    "Fira Code",
+    monospace;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+
+  word-break: break-word;
+}
+
+
+/* =====================================================
+   API CATEGORY
+===================================================== */
+
+.api-output-box:hover {
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 800px) {
+
+  .api-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .api-output-box {
+    padding: 12px;
+  }
+
+  .api-output-box pre {
+    font-size: 10px;
+  }
+}

@@ -4,6 +4,13 @@ import { useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/common/Navbar";
 import { registerUser } from "../services/authService";
 
+import Input from "../components/common/Input";
+import Button from "../components/common/Button";
+
+import { MdEmail } from "react-icons/md";
+import { RiLockPasswordFill } from "react-icons/ri";
+import { FaUser } from "react-icons/fa";
+
 import "./../styles/Register.css";
 
 function Register() {
@@ -71,9 +78,11 @@ function Register() {
     <>
       <Navbar />
 
-      <div className="register-container">
+      <div className="register-page">
 
-       <div className="register-left">
+        <div className="register-container">
+
+        <div className="register-left">
 
             <h1>Join AI Software Engineering Platform</h1>
 
@@ -111,35 +120,39 @@ function Register() {
 
             <form onSubmit={handleRegister}>
 
-              <input
+              <Input
                 type="text"
                 placeholder="Username"
                 value={username}
-                onChange={(e)=>setUsername(e.target.value)}
+                onChange={(e) => setUsername(e.target.value)}
+                icon={<FaUser />}
                 required
               />
 
-              <input
+              <Input
                 type="email"
-                placeholder="Email"
+                placeholder="Email Address"
                 value={email}
-                onChange={(e)=>setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
+                icon={<MdEmail />}
                 required
               />
 
-              <input
+              <Input
                 type="password"
                 placeholder="Password"
                 value={password}
-                onChange={(e)=>setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
+                icon={<RiLockPasswordFill />}
                 required
               />
 
-              <input
+              <Input
                 type="password"
                 placeholder="Confirm Password"
                 value={confirmPassword}
-                onChange={(e)=>setConfirmPassword(e.target.value)}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                icon={<RiLockPasswordFill />}
                 required
               />
 
@@ -147,12 +160,12 @@ function Register() {
 
               {success && <p className="success">{success}</p>}
 
-              <button
+              <Button
                 type="submit"
                 disabled={loading}
               >
                 {loading ? "Creating Account..." : "Register"}
-              </button>
+              </Button>
 
             </form>
 
@@ -164,6 +177,8 @@ function Register() {
             </p>
 
           </div>
+
+        </div>
 
         </div>
 

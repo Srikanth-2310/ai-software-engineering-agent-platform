@@ -15,6 +15,15 @@ def save_analysis(
     requirements: dict,
     technology_stack: dict,
     architecture: dict,
+    database: dict,
+    ui: dict,
+    frontend: dict,
+    backend: dict,
+    api: dict,
+    testing: dict,
+    security: dict,
+    devops: dict,
+    
     session_id: str | None = None
 ) -> AnalysisHistory:
 
@@ -34,7 +43,15 @@ def save_analysis(
 
         requirements=requirements,
         technology_stack=technology_stack,
-        architecture=architecture
+        architecture=architecture,
+        database=database,
+        api=api,
+        ui=ui,
+        frontend=frontend,
+        backend=backend,
+        testing=testing,
+        security=security,
+        devops=devops,
     )
 
     db.add(analysis)
@@ -45,22 +62,24 @@ def save_analysis(
 
 
 # =========================================================
-# GET ALL ANALYSES
-# Keeps existing history functionality
+# GET ALL ANALYSES FOR A SPECIFIC USER
 # =========================================================
 
-def get_all_analyses(
-    db: Session
+def get_user_analyses(
+    db: Session,
+    user_id: int
 ) -> list[AnalysisHistory]:
 
     return (
         db.query(AnalysisHistory)
+        .filter(
+            AnalysisHistory.user_id == user_id
+        )
         .order_by(
             AnalysisHistory.created_at.desc()
         )
         .all()
     )
-
 
 # =========================================================
 # GET ANALYSIS BY INTERNAL DATABASE ID
@@ -101,3 +120,15 @@ def get_analyses_by_session(
         )
         .all()
     )
+
+# =========================================================
+# DELETE ANALYSIS
+# =========================================================
+
+def delete_analysis(
+    db: Session,
+    analysis: AnalysisHistory
+):
+
+    db.delete(analysis)
+    db.commit()

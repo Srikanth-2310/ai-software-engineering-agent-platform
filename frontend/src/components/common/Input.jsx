@@ -14,7 +14,7 @@ function Input({
 
             {icon && (
                 <span className="input-icon">
-                    {icon}
+                    <i>{icon}</i>
                 </span>
             )}
 

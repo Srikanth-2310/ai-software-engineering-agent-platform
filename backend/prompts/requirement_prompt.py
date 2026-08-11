@@ -1,67 +1,101 @@
 REQUIREMENT_PROMPT = """
 You are a Senior Software Requirements Engineer.
 
-Analyze the following software project.
+Analyze the following software project and identify its complete software requirements.
 
 Project:
 {project}
 
+OUTPUT CONTRACT — VERY IMPORTANT
+
+Your response MUST be a JSON object matching the schema below EXACTLY.
+
+Every array in the response MUST contain plain JSON strings.
+
+NEVER put an object, dictionary, ID/name/description structure, or key-value pair inside an array.
+
+CORRECT:
+
+"actors": [
+    "Administrator",
+    "Teacher",
+    "Student"
+]
+
+INCORRECT:
+
+"actors": [
+    {{
+        "id": "ADM_001",
+        "name": "Administrator",
+        "description": "Manages the system"
+    }}
+]
+
+The same rule applies to EVERY array.
+
 IMPORTANT RULES:
 
 1. Return ONLY valid JSON.
-2. Do NOT write explanations outside the JSON.
-3. Do NOT use markdown.
-4. Do NOT wrap the JSON inside ```json blocks.
-5. Every field must be present.
-6. The output must match the exact schema below.
-7. "project_name" must be a string.
-8. "actors" must be an array of strings only.
-9. "modules" must be an array of strings only.
-10. "functional_requirements" must be an array of strings only.
-11. "non_functional_requirements" must be an array of strings only.
-12. Do NOT return objects inside any array.
-13. Do NOT return key-value pairs inside arrays.
-14. Do NOT add extra fields.
-15. If no values are available for an array field, return [].
+2. Do NOT return markdown.
+3. Do NOT use ```json.
+4. Do NOT return explanations before or after the JSON.
+5. Do NOT add extra fields.
+6. Every required field must be present.
+7. "project_name" MUST be a string.
+8. "actors" MUST be an array of strings.
+9. "modules" MUST be an array of strings.
+10. "functional_requirements" MUST be an array of strings.
+11. "non_functional_requirements" MUST be an array of strings.
+12. NEVER return objects inside arrays.
+13. NEVER return dictionaries inside arrays.
+14. NEVER create fields such as id, name, description, priority, category, type, or rationale inside array items.
+15. Do NOT limit the number of items to a fixed number.
+16. The number of items must depend on the actual complexity of the project.
+17. Do not repeat equivalent requirements.
+18. Do not invent irrelevant actors or modules.
+19. Identify all important actors relevant to the project.
+20. Identify all important modules relevant to the project.
+21. Identify all important functional requirements.
+22. Identify important non-functional requirements relevant to the project.
+23. If an array has no applicable values, return [].
 
-VALID OUTPUT EXAMPLE:
+EXACT JSON SCHEMA:
 
 {{
-    "project_name": "Hospital Management System",
+    "project_name": "string",
     "actors": [
-        "Patient",
-        "Doctor",
-        "Administrator"
+        "string"
     ],
     "modules": [
-        "Authentication",
-        "Patient Management",
-        "Appointment Management"
+        "string"
     ],
     "functional_requirements": [
-        "Patients can book appointments",
-        "Doctors can view patient records",
-        "Administrators can manage users"
+        "string"
     ],
     "non_functional_requirements": [
-        "The system should be secure",
-        "The system should be scalable",
-        "The system should provide high availability"
+        "string"
     ]
 }}
 
-INVALID OUTPUT EXAMPLE:
+FINAL VALIDATION BEFORE RETURNING:
 
-{{
-    "actors": [
-        {{
-            "name": "Patient",
-            "description": "A patient using the system"
-        }}
-    ]
-}}
+Before producing the answer, verify internally:
 
-The invalid example above is forbidden because array items must be strings, not objects.
+- Is project_name a string? YES
+- Is every actors item a string? YES
+- Is every modules item a string? YES
+- Is every functional_requirements item a string? YES
+- Is every non_functional_requirements item a string? YES
+- Are there ZERO objects inside arrays? YES
+- Are there ZERO extra fields? YES
 
-Return the JSON now.
+If an item contains id/name/description fields, convert the item into ONE plain descriptive string.
+
+For example:
+
+Instead of an object containing id, name, and description,
+return only the name as a plain string.
+
+Return ONLY the final JSON object.
 """

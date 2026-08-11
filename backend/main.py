@@ -1,10 +1,8 @@
-from concurrent.futures import ThreadPoolExecutor
+# from concurrent.futures import ThreadPoolExecutor
 
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
-
-from authentication.auth_router import router as auth_router
 
 from authentication.auth_router import (
     router as auth_router,
@@ -19,6 +17,14 @@ from models.request_models import (
 from agents.requirement_agent import analyze_requirement
 from agents.technology_agent import recommend_technology
 from agents.architecture_agent import generate_architecture
+from agents.database_agent import generate_database
+from agents.api_agent import generate_api
+from agents.ui_agent import generate_ui
+from agents.frontend_agent import generate_frontend
+from agents.backend_agent import generate_backend
+from agents.testing_agent import generate_testing
+from agents.security_agent import generate_security
+from agents.devops_agent import generate_devops
 
 from database.connection import Base, engine, get_db
 from database import tables
@@ -26,9 +32,10 @@ from database.tables import User
 
 from services.history_service import (
     save_analysis,
-    get_all_analyses,
+    get_user_analyses,
     get_analysis_by_id,
-    get_analyses_by_session
+    get_analyses_by_session,
+    delete_analysis
 )
 
 from services.session_service import (
@@ -156,49 +163,83 @@ def analyze(
 
 
     # -----------------------------------------------------
-    # STEP 4: RUN ALL THREE AI AGENTS
+    # STEP 4: RUN ALL AI AGENTS
     # FAILURE -> MARK SESSION AS FAILED
     # -----------------------------------------------------
 
     try:
-        with ThreadPoolExecutor(
-            max_workers=3
-        ) as executor:
 
-            requirement_future = executor.submit(
-                analyze_requirement,
-                request.idea
-            )
-
-            technology_future = executor.submit(
-                recommend_technology,
-                request.idea
-            )
-
-            architecture_future = executor.submit(
-                generate_architecture,
-                request.idea
-            )
-
-            requirement_result = (
-                requirement_future.result()
-            )
-
-            technology_result = (
-                technology_future.result()
-            )
-
-            architecture_result = (
-                architecture_future.result()
-            )
-
-    except Exception as exc:
-        print(
-            f"AI agent execution failed: {exc}"
+        requirement_result = analyze_requirement(
+            request.idea
         )
 
-        # Make sure SQLAlchemy session is usable
-        # before writing FAILED state.
+        technology_result = recommend_technology(
+            request.idea,
+            requirement_result
+        )
+
+        architecture_result = generate_architecture(
+            request.idea,
+            requirement_result,
+            technology_result
+        )
+
+        database_result = generate_database(
+            request.idea,
+            requirement_result,
+            technology_result,
+            architecture_result
+        )
+
+        api_result = generate_api(
+            request.idea,
+            requirement_result,
+            technology_result,
+            architecture_result,
+            database_result
+        )
+
+        ui_result = generate_ui(
+            request.idea,
+            requirement_result,
+            technology_result,
+            architecture_result,
+            api_result
+        )
+
+        frontend_result = generate_frontend(
+            request.idea,
+            requirement_result,
+            technology_result,
+            architecture_result,
+            api_result,
+            ui_result
+        )
+
+        backend_result = generate_backend(
+            request.idea
+        )
+
+        testing_result = generate_testing(
+            request.idea
+        )
+
+        security_result = generate_security(
+            request.idea,
+            requirement_result,
+            technology_result,
+            architecture_result,
+            database_result,
+            api_result,
+            ui_result
+        )
+
+        devops_result = generate_devops(
+            request.idea
+        )
+
+    except Exception as e:
+
         db.rollback()
 
         try:
@@ -210,42 +251,34 @@ def analyze(
             db.rollback()
 
             print(
-                "Failed to update session status "
-                f"to FAILED: {status_exc}"
+                f"Failed to update session status to FAILED: "
+                f"{status_exc}"
             )
 
         raise HTTPException(
             status_code=500,
             detail=(
                 "AI analysis failed. "
-                "The project session has been "
-                "marked as FAILED."
+                "The project session has been marked as FAILED."
             )
         )
 
-
-    # -----------------------------------------------------
-    # STEP 5: CONVERT AGENT RESULTS
-    # FAILURE -> MARK SESSION AS FAILED
-    # -----------------------------------------------------
-
+    # STEP 5
     try:
-        requirements_data = (
-            requirement_result.model_dump()
-        )
 
-        technology_data = (
-            technology_result.model_dump()
-        )
-
-        architecture_data = (
-            architecture_result.model_dump()
-        )
+        requirements_data = requirement_result.model_dump()
+        technology_data = technology_result.model_dump()
+        architecture_data = architecture_result.model_dump()
+        database_data = database_result.model_dump()
+        api_data = api_result.model_dump()
+        ui_data = ui_result.model_dump()
+        frontend_data = frontend_result.model_dump()
+        backend_data = backend_result.model_dump()
+        testing_data = testing_result.model_dump()
+        security_data = security_result.model_dump()
+        devops_data = devops_result.model_dump()
 
     except Exception as exc:
-        print(
-            f"Agent response conversion failed: {exc}"
-        )
 
         db.rollback()
 
@@ -254,30 +287,20 @@ def analyze(
                 db=db,
                 session_id=request.session_id
             )
-        except Exception as status_exc:
+        except Exception:
             db.rollback()
-
-            print(
-                "Failed to update session status "
-                f"to FAILED: {status_exc}"
-            )
 
         raise HTTPException(
             status_code=500,
             detail=(
                 "AI agents returned an invalid response. "
-                "The project session has been "
-                "marked as FAILED."
+                "The project session has been marked as FAILED."
             )
         )
 
-
-    # -----------------------------------------------------
-    # STEP 6: SAVE ANALYSIS
-    # DATABASE FAILURE -> ROLLBACK -> FAILED
-    # -----------------------------------------------------
-
+    # STEP 6
     try:
+
         saved_analysis = save_analysis(
             db=db,
             user_id=current_user.id,
@@ -285,16 +308,19 @@ def analyze(
             project_idea=request.idea,
             requirements=requirements_data,
             technology_stack=technology_data,
-            architecture=architecture_data
+            architecture=architecture_data,
+            database=database_data,
+            ui=ui_data,
+            frontend=frontend_data,
+            backend=backend_data,
+            api=api_data,
+            testing=testing_data,
+            security=security_data,
+            devops=devops_data
         )
 
-    except Exception as exc:
-        print(
-            f"Saving analysis failed: {exc}"
-        )
+    except Exception:
 
-        # Critical:
-        # clear failed database transaction first
         db.rollback()
 
         try:
@@ -302,35 +328,357 @@ def analyze(
                 db=db,
                 session_id=request.session_id
             )
-        except Exception as status_exc:
+        except Exception:
             db.rollback()
-
-            print(
-                "Failed to update session status "
-                f"to FAILED: {status_exc}"
-            )
 
         raise HTTPException(
             status_code=500,
             detail=(
-                "Analysis was generated but could not "
-                "be saved. The project session has "
-                "been marked as FAILED."
+                "Analysis was generated but could not be saved. "
+                "The project session has been marked as FAILED."
             )
         )
 
-
-    # -----------------------------------------------------
-    # STEP 7: RETURN SUCCESSFUL BLUEPRINT
-    # -----------------------------------------------------
-
+    # STEP 7
     return {
         "analysis_id": saved_analysis.id,
         "session_id": project_session.session_id,
         "requirements": requirements_data,
         "technology_stack": technology_data,
-        "architecture": architecture_data
+        "architecture": architecture_data,
+        "database": database_data,
+        "ui": ui_data,
+        "frontend": frontend_data,
+        "backend": backend_data,
+        "api": api_data,
+        "testing": testing_data,
+        "security": security_data,
+        "devops": devops_data
     }
+    # -----------------------------------------------------
+    # ROLLBACK DATABASE SESSION
+    # -----------------------------------------------------
+
+    # db.rollback()
+
+    # -----------------------------------------------------
+    # MARK SESSION AS FAILED
+    # -----------------------------------------------------
+
+    # try:
+
+    #     mark_session_failed(
+    #         db=db,
+    #         session_id=request.session_id
+    #     )
+
+    # except Exception as status_exc:
+
+    #     db.rollback()
+
+    #     print(
+    #         "Failed to update session status "
+    #         f"to FAILED: {status_exc}"
+    #     )
+
+    # # -----------------------------------------------------
+    # # RETURN HTTP ERROR
+    # # -----------------------------------------------------
+
+    # raise HTTPException(
+    #     status_code=500,
+    #     detail=(
+    #         "AI analysis failed. "
+    #         "The project session has been "
+    #         "marked as FAILED."
+    #     )
+    # )
+
+    # =====================================================
+    # STAGE 3 — REMAINING AGENTS
+    # =====================================================
+
+        # with ThreadPoolExecutor(
+        #     max_workers=9
+        # ) as executor:
+
+            # architecture_future = executor.submit(
+            #     generate_architecture,
+            #     request.idea
+            # )
+
+            # database_future = executor.submit(
+            #     generate_database,
+            #     request.idea
+            # )
+
+            # api_future = executor.submit(
+            #     generate_api,
+            #     request.idea
+            # )
+
+            # ui_future = executor.submit(
+            #     generate_ui,
+            #     request.idea
+            # )
+
+            # frontend_future = executor.submit(
+            #     generate_frontend,
+            #     request.idea
+            # )
+
+            # backend_future = executor.submit(
+            #     generate_backend,
+            #     request.idea
+            # )
+
+            # testing_future = executor.submit(
+            #     generate_testing,
+            #     request.idea
+            # )
+
+            # security_future = executor.submit(
+            #     generate_security,
+            #     request.idea
+            # )
+
+            # devops_future = executor.submit(
+            #     generate_devops,
+            #     request.idea
+            # )
+
+            # ================================================
+            # GET RESULTS
+            # ================================================
+
+            # architecture_result = (
+            #     architecture_future.result()
+            # )
+
+            # database_result = (
+            #     database_future.result()
+            # )
+
+            # api_result = (
+            #     api_future.result()
+            # )
+
+            # ui_result = (
+            #     ui_future.result()
+            # )
+
+            # frontend_result = (
+            #     frontend_future.result()
+            # )
+
+            # backend_result = (
+            #     backend_future.result()
+            # )
+
+    #         testing_result = (
+    #             testing_future.result()
+    #         )
+
+    #         security_result = (
+    #             security_future.result()
+    #         )
+
+    #         devops_result = (
+    #             devops_future.result()
+    #         )
+
+    # except Exception as e:
+    
+    #     print(
+    #         f"Agent execution failed: {str(e)}"
+    #     )
+    
+    #     raise
+
+        # Make sure SQLAlchemy session is usable
+        # before writing FAILED state.
+        # db.rollback()
+
+        # try:
+        #     mark_session_failed(
+        #         db=db,
+        #         session_id=request.session_id
+        #     )
+        # except Exception as status_exc:
+        #     db.rollback()
+
+        #     print(
+        #         "Failed to update session status "
+        #         f"to FAILED: {status_exc}"
+        #     )
+
+        # raise HTTPException(
+        #     status_code=500,
+        #     detail=(
+        #         "AI analysis failed. "
+        #         "The project session has been "
+        #         "marked as FAILED."
+        #     )
+        # )
+
+
+    # -----------------------------------------------------
+    # STEP 5: CONVERT AGENT RESULTS
+    # FAILURE -> MARK SESSION AS FAILED
+    # -----------------------------------------------------
+
+    # try:
+    #     requirements_data = (
+    #         requirement_result.model_dump()
+    #     )
+
+    #     technology_data = (
+    #         technology_result.model_dump()
+    #     )
+
+    #     architecture_data = (
+    #         architecture_result.model_dump()
+    #     )
+
+    #     database_data = (
+    #         database_result.model_dump()
+    #     )
+
+    #     api_data = (
+    #         api_result.model_dump()
+    #     )
+
+    #     ui_data = (
+    #         ui_result.model_dump()
+    #     )
+
+    #     frontend_data = (
+    #         frontend_result.model_dump()
+    #     )
+
+    #     backend_data = (
+    #         backend_result.model_dump()
+    #     )
+
+    #     testing_data = (
+    #         testing_result.model_dump()
+    #     )
+
+    #     security_data = (
+    #         security_result.model_dump()
+    #     )
+
+    #     devops_data = (
+    #         devops_result.model_dump()
+    #     )
+
+    # except Exception as exc:
+    #     print(
+    #         f"Agent response conversion failed: {exc}"
+    #     )
+
+    #     db.rollback()
+
+    #     try:
+    #         mark_session_failed(
+    #             db=db,
+    #             session_id=request.session_id
+    #         )
+    #     except Exception as status_exc:
+    #         db.rollback()
+
+    #         print(
+    #             "Failed to update session status "
+    #             f"to FAILED: {status_exc}"
+    #         )
+
+    #     raise HTTPException(
+    #         status_code=500,
+    #         detail=(
+    #             "AI agents returned an invalid response. "
+    #             "The project session has been "
+    #             "marked as FAILED."
+    #         )
+    #     )
+
+
+    # # -----------------------------------------------------
+    # # STEP 6: SAVE ANALYSIS
+    # # DATABASE FAILURE -> ROLLBACK -> FAILED
+    # # -----------------------------------------------------
+
+    # try:
+    #     saved_analysis = save_analysis(
+    #         db=db,
+    #         user_id=current_user.id,
+    #         session_id=project_session.session_id,
+    #         project_idea=request.idea,
+    #         requirements=requirements_data,
+    #         technology_stack=technology_data,
+    #         architecture=architecture_data,
+    #         database=database_data,
+    #         ui=ui_data,
+    #         frontend=frontend_data,
+    #         backend=backend_data,
+    #         api=api_data,
+    #         testing=testing_data,
+    #         security=security_data,
+    #         devops=devops_data,
+            
+    #     )
+
+    # except Exception as exc:
+    #     print(
+    #         f"Saving analysis failed: {exc}"
+    #     )
+
+    #     # Critical:
+    #     # clear failed database transaction first
+    #     db.rollback()
+
+    #     try:
+    #         mark_session_failed(
+    #             db=db,
+    #             session_id=request.session_id
+    #         )
+    #     except Exception as status_exc:
+    #         db.rollback()
+
+    #         print(
+    #             "Failed to update session status "
+    #             f"to FAILED: {status_exc}"
+    #         )
+
+    #     raise HTTPException(
+    #         status_code=500,
+    #         detail=(
+    #             "Analysis was generated but could not "
+    #             "be saved. The project session has "
+    #             "been marked as FAILED."
+    #         )
+    #     )
+
+
+    # # -----------------------------------------------------
+    # # STEP 7: RETURN SUCCESSFUL BLUEPRINT
+    # # -----------------------------------------------------
+
+    # return {
+    # "analysis_id": saved_analysis.id,
+    # "session_id": project_session.session_id,
+    # "requirements": requirements_data,
+    # "technology_stack": technology_data,
+    # "architecture": architecture_data,
+    # "database": database_data,
+    # "ui": ui_data,
+    # "frontend": frontend_data,
+    # "backend": backend_data,
+    # "api": api_data,
+    # "testing": testing_data,
+    # "security": security_data,
+    # "devops": devops_data,
+    
+    # }
 
 
 # =========================================================
@@ -339,10 +687,14 @@ def analyze(
 
 @app.get("/analyses")
 def get_analyses(
-    # current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    analyses = get_all_analyses(db)
+
+    analyses = get_user_analyses(
+        db=db,
+        user_id=current_user.id
+    )
 
     return [
         {
@@ -382,11 +734,83 @@ def get_analysis(
         "project_idea": analysis.project_idea,
         "project_name": analysis.project_name,
         "created_at": analysis.created_at,
+    
+        # Agent outputs
         "requirements": analysis.requirements,
         "technology_stack": analysis.technology_stack,
-        "architecture": analysis.architecture
+        "architecture": analysis.architecture,
+        "database": analysis.database,
+        "api": analysis.api,
+        "ui": analysis.ui,
+        "frontend": analysis.frontend,
+        "backend": analysis.backend,
+        "testing": analysis.testing,
+        "security": analysis.security,
+        "devops": analysis.devops,
     }
 
+
+# =========================================================
+# DELETE ALL ANALYSES FOR CURRENT USER
+# =========================================================
+
+@app.delete("/analyses")
+def remove_all_analyses(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    analyses = get_user_analyses(
+        db=db,
+        user_id=current_user.id
+    )
+
+    for analysis in analyses:
+        delete_analysis(
+            db=db,
+            analysis=analysis
+        )
+
+    return {
+        "message": "All analyses deleted successfully."
+    }
+
+
+# =========================================================
+# DELETE ANALYSIS
+# =========================================================
+
+@app.delete("/analyses/{analysis_id}")
+def remove_analysis(
+    analysis_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    analysis = get_analysis_by_id(
+        db=db,
+        analysis_id=analysis_id
+    )
+
+    if analysis is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Analysis not found"
+        )
+
+    if analysis.user_id != current_user.id:
+        raise HTTPException(
+            status_code=403,
+            detail="You are not allowed to delete this analysis."
+        )
+
+    delete_analysis(
+        db=db,
+        analysis=analysis
+    )
+
+    return {
+        "message": "Analysis deleted successfully."
+    }
 
 # =========================================================
 # CREATE NEW PROJECT SESSION

@@ -117,4 +117,21 @@ export const getAnalysisById = async (id) => {
   return response.data;
 };
 
+// =========================================================
+// DELETE ANALYSIS
+// =========================================================
+export const deleteAnalysis = async (id) => {
+  const response = await api.delete(`/analyses/${id}`);
+  return response.data;
+};
+
+// =========================================================
+// DELETE ALL ANALYSES
+// =========================================================
+
+export const deleteAllAnalyses = async () => {
+  const response = await api.delete("/analyses");
+  return response.data;
+};
+
 export default api;

@@ -108,15 +108,19 @@ function Login() {
           <div className="features">
 
             <div className="feature-card">
-              ✅ Requirement Analysis
+              🤖 Requirement Analysis
             </div>
 
             <div className="feature-card">
-              ✅ Technology Recommendation
+              🤖 Technology Recommendation
             </div>
 
             <div className="feature-card">
-              ✅ Architecture Generation
+              🤖 Architecture Generation
+            </div>
+
+            <div className="feature-card">
+              🤖 Database Design
             </div>
 
             <div className="feature-card">

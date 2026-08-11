@@ -41,9 +41,12 @@ function Sidebar() {
 
         <nav>
 
-          <button className="sidebar-item active">
-            <FiHome />
-            Dashboard
+          <button
+            className="sidebar-item"
+            onClick={() => navigate("/dashboard")}
+          >
+          <FiHome />
+           Dashboard
           </button>
 
           <button className="sidebar-item">
@@ -51,9 +54,12 @@ function Sidebar() {
             New Project
           </button>
 
-          <button className="sidebar-item">
-            <FiClock />
-            History
+          <button
+            className="sidebar-item"
+            onClick={() => navigate("/history")}
+          >         
+          <FiClock />
+          History
           </button>
 
           <button className="sidebar-item">
